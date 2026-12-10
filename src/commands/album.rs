@@ -126,7 +126,7 @@ pub enum AlbumCommand {
         media: String,
     },
 
-    /// Changes the position of a media asset inside al album
+    /// Changes the position of a media asset inside an album
     SetPosition {
         /// Album ID
         album: String,

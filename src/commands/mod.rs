@@ -52,6 +52,7 @@ mod media_subtitles;
 mod media_thumbnail;
 mod media_time_slices;
 mod media_upload;
+mod related_media;
 
 mod random;
 use random::*;

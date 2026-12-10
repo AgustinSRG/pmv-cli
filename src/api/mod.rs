@@ -32,3 +32,6 @@ pub use tasks::*;
 
 mod home;
 pub use home::*;
+
+mod related_media;
+pub use related_media::*;
