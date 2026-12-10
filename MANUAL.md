@@ -368,13 +368,12 @@ pmv-cli media <COMMAND>
 | [get](#command-media-get) | Gets media asset metadata and download links |
 | [stats](#command-media-stats) | Gets media asset size stats |
 | [download](#command-media-download) | Downloads a media asset |
-| [get-related](#command-media-get-related) | Gets related media |
 | [export](#command-media-export) | Exports a media asset, downloading everything (metadata + assets) into a folder |
 | [upload](#command-media-upload) | Uploads a new media asset, waits for encryption and adds tags if specified |
 | [import](#command-media-import) | Imports a media asset, expecting a folder with the same format the export command uses |
 | [set-title](#command-media-set-title) | Changes the title of a media asset |
 | [set-description](#command-media-set-description) | Changes the description of a media asset |
-| [set-related-media](#command-media-set-related-media) | Sets the related media list |
+| [related](#command-media-related) | Manages related media |
 | [set-force-start-beginning](#command-media-set-force-start-beginning) | Changes the forced start from beginning parameter of a media asset |
 | [set-is-animation](#command-media-set-is-animation) | Changes the is-animation parameter of a media asset |
 | [set-thumbnail](#command-media-set-thumbnail) | Sets the thumbnail of a media asset |
@@ -469,30 +468,6 @@ pmv-cli media download [OPTIONS] <MEDIA> [ASSET]
 | --- | --- |
 | `-o, --output <OUTPUT>` | Path to the file to download the asset into |
 | `-p, --print-link` | Prints the download link, instead of downloading to a file |
-| `-h, --help` | Print help |
-
-### Command: media get-related
-
-Gets related media
-
-<ins>**Usage:**</ins>
-
-```
-pmv-cli media get-related [OPTIONS] <MEDIA>
-```
-
-<ins>**Arguments:**</ins>
-
-| Argument | Description |
-| --- | --- |
-| `<MEDIA>` | Media asset ID |
-
-<ins>**Options:**</ins>
-
-| Option | Description |
-| --- | --- |
-| `-e, --extended` | Extended version of the results table |
-| `-c, --csv` | CSV format |
 | `-h, --help` | Print help |
 
 ### Command: media export
@@ -613,14 +588,64 @@ pmv-cli media set-description <MEDIA> <PATH>
 | --- | --- |
 | `-h, --help` | Print help |
 
-### Command: media set-related-media
+### Command: media related
 
-Sets the related media list
+Manages related media
 
 <ins>**Usage:**</ins>
 
 ```
-pmv-cli media set-related-media <MEDIA> <RELATED>
+pmv-cli media related <COMMAND>
+```
+
+<ins>**Commands:**</ins>
+
+| Command | Description |
+| --- | --- |
+| [get](#command-media-related-get) | Gets related media |
+| [set](#command-media-related-set) | Sets related media |
+| [add](#command-media-related-add) | Adds a media asset to a related media list |
+| [remove](#command-media-related-remove) | Removes a media asset from a related media list |
+| [set-position](#command-media-related-set-position) | Changes the position of a media asset inside a related media list |
+
+<ins>**Options:**</ins>
+
+| Option | Description |
+| --- | --- |
+| `-h, --help` | Print help |
+
+#### Command: media related get
+
+Gets related media
+
+<ins>**Usage:**</ins>
+
+```
+pmv-cli media related get [OPTIONS] <MEDIA>
+```
+
+<ins>**Arguments:**</ins>
+
+| Argument | Description |
+| --- | --- |
+| `<MEDIA>` | Media asset ID |
+
+<ins>**Options:**</ins>
+
+| Option | Description |
+| --- | --- |
+| `-e, --extended` | Extended version of the results table |
+| `-c, --csv` | CSV format |
+| `-h, --help` | Print help |
+
+#### Command: media related set
+
+Sets related media
+
+<ins>**Usage:**</ins>
+
+```
+pmv-cli media related set <MEDIA> <RELATED>
 ```
 
 <ins>**Arguments:**</ins>
@@ -629,6 +654,76 @@ pmv-cli media set-related-media <MEDIA> <RELATED>
 | --- | --- |
 | `<MEDIA>` | Media asset ID |
 | `<RELATED>` | List of related media IDs, separated by commas |
+
+<ins>**Options:**</ins>
+
+| Option | Description |
+| --- | --- |
+| `-h, --help` | Print help |
+
+#### Command: media related add
+
+Adds a media asset to a related media list
+
+<ins>**Usage:**</ins>
+
+```
+pmv-cli media related add <MEDIA> <RELATED_MEDIA>
+```
+
+<ins>**Arguments:**</ins>
+
+| Argument | Description |
+| --- | --- |
+| `<MEDIA>` | Media asset ID |
+| `<RELATED_MEDIA>` | Related media asset ID |
+
+<ins>**Options:**</ins>
+
+| Option | Description |
+| --- | --- |
+| `-h, --help` | Print help |
+
+#### Command: media related remove
+
+Removes a media asset from a related media list
+
+<ins>**Usage:**</ins>
+
+```
+pmv-cli media related remove <MEDIA> <RELATED_MEDIA>
+```
+
+<ins>**Arguments:**</ins>
+
+| Argument | Description |
+| --- | --- |
+| `<MEDIA>` | Media asset ID |
+| `<RELATED_MEDIA>` | Related media asset ID |
+
+<ins>**Options:**</ins>
+
+| Option | Description |
+| --- | --- |
+| `-h, --help` | Print help |
+
+#### Command: media related set-position
+
+Changes the position of a media asset inside a related media list
+
+<ins>**Usage:**</ins>
+
+```
+pmv-cli media related set-position <MEDIA> <RELATED_MEDIA> <POSITION>
+```
+
+<ins>**Arguments:**</ins>
+
+| Argument | Description |
+| --- | --- |
+| `<MEDIA>` | Media asset ID |
+| `<RELATED_MEDIA>` | Related media asset ID |
+| `<POSITION>` | New position for the related media asset, starting at 1 |
 
 <ins>**Options:**</ins>
 
@@ -1282,7 +1377,7 @@ pmv-cli album <COMMAND>
 | [delete](#command-album-delete) | Deletes album |
 | [add](#command-album-add) | Adds a media asset to an album |
 | [remove](#command-album-remove) | Removes a media asset from an album |
-| [set-position](#command-album-set-position) | Changes the position of a media asset inside al album |
+| [set-position](#command-album-set-position) | Changes the position of a media asset inside an album |
 | [export](#command-album-export) | Exports an album, downloading everything (metadata + assets) into a folder |
 | [import](#command-album-import) | Imports an album, expecting a folder with the same format the export command uses |
 | [optimize-thumbnails](#command-album-optimize-thumbnails) | Optimizes thumbnails of albums, making the loading process faster |
@@ -1499,7 +1594,7 @@ pmv-cli album remove <ALBUM> <MEDIA>
 
 ### Command: album set-position
 
-Changes the position of a media asset inside al album
+Changes the position of a media asset inside an album
 
 <ins>**Usage:**</ins>
 
